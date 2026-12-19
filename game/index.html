@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER CANYON RUN — a canyon flight game</title>
+<meta name="description" content="Pilot a prop plane down a sunset river canyon: thread the target rings, dodge rock spires and storm cells, mind your fuel and hull, then land on the canyon-mouth runway. Keyboard and mouse, no downloads.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="frame">
+    <canvas id="game-canvas" width="1280" height="720" aria-label="Ember Canyon Run game canvas"></canvas>
+    <div id="touch-note">Best with keyboard and mouse. Arrows or WASD steer, Q and E work the throttle.</div>
+  </div>
+  <footer id="underbar">
+    <span class="brand">EMBER CANYON RUN</span>
+    <span>Steer <b>Arrows / WASD / Mouse</b></span>
+    <span>Throttle <b>Q / E</b> or <b>Shift / Ctrl</b></span>
+    <span>Boost <b>Click / Space</b></span>
+    <span>Pause <b>P</b></span>
+    <span>Help <b>H</b></span>
+    <span>Mute <b>M</b></span>
+    <span>Restart <b>R</b></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

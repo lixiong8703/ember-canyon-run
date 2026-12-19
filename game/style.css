@@ -1,0 +1,119 @@
+/* EMBER CANYON RUN — page shell. The game itself is drawn on the canvas;
+   this file only frames it like a lit instrument panel on a dark ramp. */
+
+:root {
+  --ink: #ffe9c9;
+  --ink-dim: #c9a87c;
+  --panel: #1c1108;
+  --panel-edge: #6b4423;
+  --ember: #ff9a3c;
+  --sky-deep: #170d1f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 520px at 50% -8%, #4a2340 0%, rgba(74, 35, 64, 0) 62%),
+    radial-gradient(900px 480px at 85% 112%, #57290f 0%, rgba(87, 41, 15, 0) 60%),
+    linear-gradient(180deg, var(--sky-deep) 0%, #241126 55%, #160b07 100%);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage {
+  width: min(98vw, calc((100vh - 64px) * 16 / 9));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#frame {
+  position: relative;
+  border-radius: 18px;
+  padding: 10px;
+  background: linear-gradient(160deg, #3a2412 0%, var(--panel) 38%, #120a05 100%);
+  box-shadow:
+    0 0 0 1px var(--panel-edge),
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 90px rgba(255, 122, 40, 0.14);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #2a1530;
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 1px rgba(255, 233, 201, 0.16);
+}
+
+#touch-note {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 10, 4, 0.82);
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  #touch-note {
+    display: block;
+  }
+}
+
+#underbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+  padding: 2px 6px 0;
+  color: var(--ink-dim);
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+}
+
+#underbar .brand {
+  color: var(--ember);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+#underbar b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-height: 560px) {
+  #underbar {
+    display: none;
+  }
+  #stage {
+    width: min(98vw, calc((100vh - 16px) * 16 / 9));
+  }
+}
